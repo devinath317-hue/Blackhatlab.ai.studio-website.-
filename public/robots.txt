@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /internal/
+Disallow: /api/
+Disallow: /secret/
+Disallow: /config/
+Disallow: /backups/
+Disallow: /.git/
+Disallow: /telemetry/
+Disallow: /megabook/
+Disallow: /doc/

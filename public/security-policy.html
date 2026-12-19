@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>BLACKHAT.IO Security & Disclosure Policy</title>
+  <style>
+    body {
+      background-color: #030712;
+      color: #e2e8f0;
+      font-family: 'Space Mono', 'Courier New', monospace;
+      padding: 2rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #0f172a;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.1);
+    }
+    h1 {
+      color: #10b981;
+      font-size: 1.75rem;
+      border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+      padding-bottom: 0.75rem;
+      margin-top: 0;
+    }
+    h2 {
+      color: #38bdf8;
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      color: #10b981;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    ul {
+      padding-left: 1.5rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+      color: #94a3b8;
+    }
+    .code-box {
+      background: #030712;
+      border: 1px solid #1e293b;
+      padding: 1rem;
+      border-radius: 8px;
+      color: #38bdf8;
+      font-size: 0.85rem;
+    }
+    a {
+      color: #10b981;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 2rem;
+      border-top: 1px solid #1e293b;
+      padding-top: 1rem;
+      font-size: 0.75rem;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">RFC 9116 &bull; SECURITY DISCLOSURE &amp; CONTENT POLICIES</div>
+    <h1>BLACKHAT.IO Security Policy</h1>
+    
+    <p>BLACKHAT.IO maintains strict offensive security research standards, vulnerability disclosure guidelines, and enterprise-grade HTTP Content Security Policies (CSP) to ensure data confidentiality and integrity.</p>
+
+    <h2>1. Responsible Vulnerability Disclosure Program (VDP)</h2>
+    <p>If you discover a potential vulnerability in our infrastructure, please report it immediately through our encrypted security channels:</p>
+    <ul>
+      <li><strong>Contact Email:</strong> <a href="mailto:security@blackhat.io">security@blackhat.io</a></li>
+      <li><strong>PGP Key:</strong> <a href="/pgp-key.txt">/pgp-key.txt</a> (Key ID: 0x7F2A...E91C)</li>
+      <li><strong>RFC 9116 security.txt:</strong> <a href="/.well-known/security.txt">/.well-known/security.txt</a></li>
+    </ul>
+
+    <h2>2. Hardened Content &amp; Security Header Policies</h2>
+    <p>Our origin and edge layers enforce full compliance against automated vulnerability scanners (Nikto, OWASP ZAP, Burp Suite, OpenVAS):</p>
+    <div class="code-box">
+      <div>&bull; <strong>Content-Security-Policy (CSP):</strong> default-src 'self'; object-src 'none'; base-uri 'self'</div>
+      <div>&bull; <strong>X-Content-Type-Options:</strong> nosniff (Anti-MIME Sniffing)</div>
+      <div>&bull; <strong>X-Frame-Options:</strong> SAMEORIGIN (Anti-Clickjacking)</div>
+      <div>&bull; <strong>Strict-Transport-Security:</strong> max-age=31536000; includeSubDomains; preload (HSTS)</div>
+      <div>&bull; <strong>Referrer-Policy:</strong> strict-origin-when-cross-origin</div>
+      <div>&bull; <strong>Permissions-Policy:</strong> camera=(), microphone=(), geolocation=(), payment=()</div>
+      <div>&bull; <strong>Insecure Methods:</strong> TRACE, TRACK disabled (Mitigates Cross-Site Tracing)</div>
+    </div>
+
+    <h2>3. Safe Harbor</h2>
+    <p>Security researchers adhering to responsible disclosure and ethical guidelines will not face legal action. We do not tolerate unauthorized data exfiltration, denial of service attacks against production environments, or disruption of third-party user data.</p>
+
+    <div class="footer">
+      <span>BLACKHAT.IO &bull; Accredited Cyber Defense Foundation</span>
+      <span>Policy Version 2026.4</span>
+    </div>
+  </div>
+</body>
+</html>

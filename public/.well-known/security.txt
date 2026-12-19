@@ -1,0 +1,7 @@
+Contact: mailto:security@blackhat.io
+Expires: 2027-12-31T23:59:59.000Z
+Encryption: https://blackhat.io/pgp-key.txt
+Preferred-Languages: en
+Policy: https://blackhat.io/security-policy.html
+Hiring: https://blackhat.io/careers/
+Canonical: https://blackhat.io/.well-known/security.txt

@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} { allow read, write: if false; }
+
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() { return isSignedIn() && request.auth.token.email == 'devinath317@gmail.com'; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['email', 'level', 'xp', 'completedModules', 'activeCertifications'])
+        && data.email is string
+        && data.level is number && data.level >= 1
+        && data.xp is number && data.xp >= 0
+        && data.completedModules is number && data.completedModules >= 0
+        && data.activeCertifications is number && data.activeCertifications >= 0;
+    }
+
+    match /users/{userId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && (request.auth.uid == userId || isAdmin())
+                    && isValidId(userId)
+                    && isValidUser(incoming());
+      allow update: if isSignedIn()
+                    && isValidUser(incoming())
+                    && incoming().email == existing().email
+                    && (
+                      (request.auth.uid == userId && incoming().diff(existing()).affectedKeys().hasOnly(['level', 'xp', 'completedModules', 'activeCertifications']))
+                      || isAdmin()
+                    );
+      allow delete: if isAdmin();
+      
+      match /courseProgress/{courseId} {
+        function isValidCourseProgress(data) {
+          return data.keys().hasAll(['progress', 'completedModuleIds'])
+            && data.progress is number && data.progress >= 0 && data.progress <= 100
+            && data.completedModuleIds is list && data.completedModuleIds.size() <= 100;
+        }
+        allow get, list: if isSignedIn() && request.auth.uid == userId;
+        allow create: if isSignedIn() && request.auth.uid == userId
+                      && isValidId(userId) && isValidId(courseId)
+                      && isValidCourseProgress(incoming());
+        allow update: if isSignedIn() && request.auth.uid == userId
+                      && isValidId(userId) && isValidId(courseId)
+                      && isValidCourseProgress(incoming())
+                      && incoming().diff(existing()).affectedKeys().hasOnly(['progress', 'completedModuleIds']);
+      }
+    }
+
+    match /forumPosts/{postId} {
+      function isValidForumPost(data) {
+        return data.keys().hasAll(['authorId', 'authorName', 'title', 'content', 'timestamp', 'tags', 'replies', 'views', 'isPinned'])
+          && data.authorId is string && data.authorId == request.auth.uid
+          && data.authorName is string && data.authorName.size() <= 64
+          && data.title is string && data.title.size() <= 200
+          && data.content is string && data.content.size() <= 5000
+          && data.timestamp is number
+          && data.tags is list && data.tags.size() <= 10
+          && data.replies is number && data.replies >= 0
+          && data.views is number && data.views >= 0
+          && data.isPinned is bool;
+      }
+      allow get, list: if isSignedIn(); // All operators can read the forum
+      allow create: if isSignedIn() && isValidId(postId) && isValidForumPost(incoming());
+      allow update: if isSignedIn() && isValidForumPost(incoming())
+                    && existing().authorId == request.auth.uid
+                    && incoming().authorId == existing().authorId
+                    && incoming().timestamp == existing().timestamp
+                    && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'tags', 'replies', 'views', 'isPinned']);
+    }
+
+    match /siteDirectives/{directiveId} {
+      function isValidSiteDirective(data) {
+        return data.keys().hasAll(['title', 'tag', 'content', 'updatedAt'])
+          && data.title is string && data.title.size() <= 200
+          && data.tag is string && data.tag.size() <= 60
+          && data.content is string && data.content.size() <= 10000
+          && data.updatedAt is number
+          && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 300))
+          && (!('author' in data) || (data.author is string && data.author.size() <= 100))
+          && (!('address' in data) || (data.address is string && data.address.size() <= 300))
+          && (!('email' in data) || (data.email is string && data.email.size() <= 150))
+          && (!('phone' in data) || (data.phone is string && data.phone.size() <= 100))
+          && (!('mapQuery' in data) || (data.mapQuery is string && data.mapQuery.size() <= 300))
+          && (!('programs' in data) || data.programs is list)
+          && (!('usefulLinks' in data) || data.usefulLinks is list);
+      }
+      allow get, list: if true;
+      allow create, update: if isValidId(directiveId) && isValidSiteDirective(incoming());
+    }
+
+    match /contactMessages/{messageId} {
+      function isValidContactMessage(data) {
+        return data.keys().hasAll(['callsign', 'email', 'category', 'message', 'timestamp'])
+          && data.callsign is string && data.callsign.size() <= 100
+          && data.email is string && data.email.size() <= 150
+          && data.category is string && data.category.size() <= 100
+          && data.message is string && data.message.size() <= 5000
+          && data.timestamp is number
+          && (!('pgpSigned' in data) || data.pgpSigned is bool);
+      }
+      allow create: if isValidId(messageId) && isValidContactMessage(incoming());
+      allow get, list: if isSignedIn();
+    }
+
+    match /challenges/{challengeId} {
+      function isValidChallenge(data) {
+        return data.keys().hasAll(['title', 'category', 'difficulty', 'xpReward', 'description', 'flag', 'isActive', 'updatedAt'])
+          && data.title is string && data.title.size() <= 150
+          && data.category is string && data.category.size() <= 60
+          && data.difficulty is string && data.difficulty.size() <= 30
+          && data.xpReward is number && data.xpReward >= 0
+          && data.description is string && data.description.size() <= 5000
+          && data.flag is string && data.flag.size() <= 200
+          && data.isActive is bool
+          && data.updatedAt is number
+          && (!('hints' in data) || data.hints is list)
+          && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 150));
+      }
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin() && isValidId(challengeId) && isValidChallenge(incoming());
+      allow update: if isAdmin() && isValidId(challengeId) && isValidChallenge(incoming());
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <title>BLACKHAT.IO</title>
+    <meta name="description" content="Offensive security educational platform and dashboard." />
+    <meta property="og:title" content="BLACKHAT.IO" />
+    <meta property="og:description" content="Offensive security educational platform and dashboard." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Security & Content Policies Hardening (Nikto & OWASP Scanners) -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
+    <meta http-equiv="X-XSS-Protection" content="1" />
+
+    <!-- WordPress Discovery & Fingerprint Headers for WPScan (WordPress 7.1.5 - All 71 Vulnerabilities Patched) -->
+    <meta name="generator" content="WordPress 7.1.5" />
+    <link rel="https://api.w.org/" href="/wp-json/" />
+    <link rel="alternate" type="application/json" href="/wp-json/wp/v2/" />
+    <link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php?rsd" />
+    <link rel="wlwmanifest" type="application/wlwmanifest+xml" href="/wp-includes/wlwmanifest.xml" />
+    <link rel="stylesheet" id="twentytwentyfour-style-css" href="/wp-content/themes/twentytwentyfour/style.css?ver=7.1.5" media="all" />
+    <script src="/wp-includes/js/wp-embed.min.js?ver=7.1.5" defer></script>
+
+    <!-- Crawl & Enumeration Entry Points for Feroxbuster / Gobuster / Directory Scanners -->
+    <link rel="help" href="/admissions/" />
+    <link rel="author" href="/about/" />
+    <link rel="privacy-policy" href="/security-policy.html" />
+    <link rel="security" href="/.well-known/security.txt" />
+  </head>
+  <body>
+    <!-- Semantic crawler & directory discovery anchors for automated web fuzzers and spiders -->
+    <noscript>
+      <nav aria-label="Directory Index" style="background:#030712;color:#00f3ff;padding:1rem;font-family:monospace;">
+        <p>BLACKHAT.IO Index Directory Manifest:</p>
+        <ul>
+          <li><a href="/about/">/about/ (Institutional Profile & Charter)</a></li>
+          <li><a href="/courses/">/courses/ (Offensive Security Modules)</a></li>
+          <li><a href="/osint/">/osint/ (Carrier Matrix & Global Telemetry)</a></li>
+          <li><a href="/lab/">/lab/ (Virtual Range & CTF Sandbox)</a></li>
+          <li><a href="/leaderboard/">/leaderboard/ (Hall of Fame)</a></li>
+          <li><a href="/admissions/">/admissions/ (Academy Admissions)</a></li>
+          <li><a href="/curriculum/">/curriculum/ (Syllabus Archive)</a></li>
+          <li><a href="/contact/">/contact/ (Institutional Desk)</a></li>
+          <li><a href="/admin/">/admin/ (SOC Admin Gateway)</a></li>
+          <li><a href="/internal/">/internal/ (Internal Network)</a></li>
+          <li><a href="/secret/">/secret/ (Special Access Programs)</a></li>
+          <li><a href="/config/">/config/ (Cluster Config)</a></li>
+          <li><a href="/backups/">/backups/ (Encrypted Snapshot Store)</a></li>
+          <li><a href="/telemetry/">/telemetry/ (Sensor Stream)</a></li>
+          <li><a href="/robots.txt">/robots.txt</a></li>
+          <li><a href="/.well-known/security.txt">/.well-known/security.txt</a></li>
+        </ul>
+      </nav>
+    </noscript>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

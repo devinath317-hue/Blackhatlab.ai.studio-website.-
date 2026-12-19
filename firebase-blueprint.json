@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Operator profile and stats",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "level": { "type": "number", "minimum": 1 },
+        "xp": { "type": "number", "minimum": 0 },
+        "completedModules": { "type": "number", "minimum": 0 },
+        "activeCertifications": { "type": "number", "minimum": 0 }
+      },
+      "required": ["email", "level", "xp"]
+    },
+    "CourseProgress": {
+      "title": "CourseProgress",
+      "description": "Progress tracking for a specific course",
+      "type": "object",
+      "properties": {
+        "progress": { "type": "number", "minimum": 0, "maximum": 100 },
+        "completedModuleIds": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["progress", "completedModuleIds"]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "A transmission in the community network",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 5000 },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 30 }
+        },
+        "replies": { "type": "number", "minimum": 0 },
+        "views": { "type": "number", "minimum": 0 },
+        "timestamp": { "type": "number" },
+        "isPinned": { "type": "boolean" }
+      },
+      "required": ["authorId", "authorName", "title", "content", "timestamp"]
+    },
+    "SiteDirective": {
+      "title": "SiteDirective",
+      "description": "Customizable operator directive and mission description displayed on website",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "tag": { "type": "string", "maxLength": 60 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "content": { "type": "string", "maxLength": 10000 },
+        "author": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "number" },
+        "address": { "type": "string", "maxLength": 300 },
+        "email": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 100 },
+        "mapQuery": { "type": "string", "maxLength": 300 },
+        "programs": { "type": "array" },
+        "usefulLinks": { "type": "array" }
+      },
+      "required": ["title", "tag", "content", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Secure contact transmission submitted via the dashboard",
+      "type": "object",
+      "properties": {
+        "callsign": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "category": { "type": "string", "maxLength": 100 },
+        "message": { "type": "string", "maxLength": 5000 },
+        "timestamp": { "type": "number" },
+        "pgpSigned": { "type": "boolean" }
+      },
+      "required": ["callsign", "email", "category", "message", "timestamp"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Cybersecurity CTF mission and lab challenge",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 150 },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "xpReward": { "type": "number", "minimum": 0 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "flag": { "type": "string", "maxLength": 200 },
+        "hints": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 300 }
+        },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["title", "category", "difficulty", "xpReward", "description", "flag", "isActive", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile"
+    },
+    "users/{userId}/courseProgress/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseProgress" },
+      "description": "User's course progress"
+    },
+    "forumPosts/{postId}": {
+      "schema": { "$ref": "#/entities/ForumPost" },
+      "description": "Community forum posts"
+    },
+    "siteDirectives/{directiveId}": {
+      "schema": { "$ref": "#/entities/SiteDirective" },
+      "description": "Custom operator description and platform directives"
+    },
+    "contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Operator contact messages"
+    },
+    "challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "Cybersecurity CTF mission and lab challenge"
+    }
+  }
+}
